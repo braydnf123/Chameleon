@@ -1,0 +1,13 @@
+{
+  "name": "@chameleon/game",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "tsx --test src/index.test.ts src/roles.test.ts src/scoring.test.ts src/engine.test.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint ."
+  }
+}

@@ -1,0 +1,21 @@
+databases:
+  - name: chameleon-db
+    plan: basic-256mb
+    databaseName: chameleon
+    user: chameleon
+
+services:
+  - type: web
+    name: chameleon
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: starter
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: chameleon-db
+          property: connectionString

@@ -1,0 +1,30 @@
+{
+  "name": "@chameleon/server",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch --env-file=.env src/index.ts",
+    "start": "node dist/server.js",
+    "build": "esbuild src/index.ts --bundle --platform=node --format=esm --outfile=dist/server.js --external:pg --external:express --external:cors --external:socket.io --external:@electric-sql/pglite",
+    "migrate": "tsx --env-file=.env src/migrate-cli.ts",
+    "test": "tsx --test src/app.test.ts src/rooms/codes.test.ts src/rooms/validate.test.ts src/http/rooms.test.ts src/realtime/hub.test.ts src/realtime/game.test.ts src/realtime/hardening.test.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "@chameleon/game": "*",
+    "cors": "^2.8.5",
+    "express": "^5.3.0",
+    "pg": "^8.23.1",
+    "socket.io": "^4.8.4"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.3.16",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/node": "^22.19.0",
+    "@types/pg": "^8.23.1",
+    "esbuild": "^0.28.2",
+    "socket.io-client": "^4.8.4"
+  }
+}
